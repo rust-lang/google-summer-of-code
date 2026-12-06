@@ -2,6 +2,7 @@
 The Rust Project has been participating in the Google Summer of Code (GSoC) program since 2024.
 
 Runs:
+- **2026**: [accepted projects](runs/2026.md), [blog post announcement](https://blog.rust-lang.org/2026/04/30/gsoc-2026-selected-projects/), [results](https://blog.rust-lang.org/2026/11/11/gsoc-2026-results/).
 - **2025**: [accepted projects](runs/2025.md), [blog post announcement](https://blog.rust-lang.org/2025/05/08/gsoc-2025-selected-projects), [results](https://blog.rust-lang.org/2025/11/18/gsoc-2025-results).
 - **2024**: [accepted projects](runs/2024.md), [blog post announcement](https://blog.rust-lang.org/2024/05/01/gsoc-2024-selected-projects.html), [results](https://blog.rust-lang.org/2024/11/07/gsoc-2024-results.html).
 
