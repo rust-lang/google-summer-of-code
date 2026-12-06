@@ -25,6 +25,8 @@ We use the GSoC project size parameters for estimating the expected time complex
 ## Index
 - **Rust Compiler**
     - [Improve Rust User Experience on Windows](#improve-rust-user-experience-on-windows)
+- **Infrastructure**
+    - [Port rfcbot functionality to triagebot](#port-rfcbot-functionality-to-triagebot)
 - **Crate ecosystem**
     - [Modernize the libc crate](#Modernize-the-libc-crate)
     - [Make `cargo-semver-checks` support type-checking lints](#make-cargo-semver-checks-support-type-checking-lints)
@@ -74,6 +76,54 @@ Medium to Hard, depending on the issues to be fixed.
 **Zulip streams**
 
 - [Idea discussion](https://rust-lang.zulipchat.com/#narrow/channel/421156-gsoc/topic/Idea.3A.20Improve.20Rust.20User.20Experience.20on.20Windows/with/574055740)
+
+## Infrastructure
+
+### Port rfcbot functionality to triagebot
+
+**Description**
+
+The Rust Project uses a bot called [rfcbot] to track its decision-making on GitHub, e.g. for voting on [RFCs][rfc-repo]. This bot has not been properly maintained in several years, which makes it hard for us to ensure that it keeps working properly and to implement new features for it.
+
+As a part of our effort to consolidate our bots and tooling, we would like to migrate (a subset) of rfcbot's functionality to another bot, called [triagebot], which is much better maintained. This will allow us to further improve our decision-making automation, and get rid of the old bot. Triagebot already implements basic infrastructure for reading webhooks from GitHub, it has a Postgres database that can be used to store the state of the votes, and it also has a web server that can be used to show the status of [active votes][rfcbot-website]. It also implements a small generalized subset of what rfcbot does (e.g. registering concerns on issues). It is thus a natural fit for this functionality.
+
+Here is a basic plan of how this project could happen:
+1. Examine the current functionality of rfcbot and figure out which functionality is still relevant and used today.
+2. Write down a plan for which features will be ported to triagebot.
+   - Take into account existing triagebot's functionality relevant to votes (registering concerns), and figure out how/whether it will be combined with the ported rfcbot features.
+3. Design a database schema that will be used to store the state of individual votes.
+4. Add an opt-in mechanism for testing voting in triagebot for selected repositories.
+5. Incrementally port over the rfcbot's functionality to triagebot.
+
+Even though we eventually want to implement new voting features, at first we would like to port rfcbot's functionality to triagebot as faithfully as possible (though we could make slight changes where it will make sense). If the project goes well, implementing new voting features and improvements could be added as a stretch goal.
+
+[rfcbot]: https://github.com/rust-lang/rfcbot-rs
+[rfcbot-website]: https://rfcbot.rs
+[triagebot]: https://github.com/rust-lang/triagebot
+[rfc-repo]: https://github.com/rust-lang/rfcs
+
+**Expected result**
+
+All relevant voting functionality is migrated to triagebot, and the rfcbot bot is decommissioned.
+
+**Desirable skills**
+
+Intermediate knowledge of Rust.
+
+**Project size**
+
+Medium.
+
+**Difficulty**
+
+Medium.
+
+**Mentors**
+- Jakub Beránek ([GitHub](https://github.com/Kobzol), [Zulip](https://rust-lang.zulipchat.com/#user/266526))
+- Urgau ([GitHub](https://github.com/Urgau), [Zulip](https://rust-lang.zulipchat.com/#narrow/dm/327095-Urgau))
+
+**Zulip streams**
+- [Infra team](https://rust-lang.zulipchat.com/#narrow/channel/242791-t-infra)
 
 ## Crate ecosystem
 
