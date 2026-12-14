@@ -27,6 +27,8 @@ We use the GSoC project size parameters for estimating the expected time complex
     - [Improve Rust User Experience on Windows](#improve-rust-user-experience-on-windows)
 - **Infrastructure**
     - [Port rfcbot functionality to triagebot](#port-rfcbot-functionality-to-triagebot)
+- **rust-analyzer**
+    - [Support virtual macro files](#support-virtual-macro-files)
 - **Crate ecosystem**
     - [Modernize the libc crate](#Modernize-the-libc-crate)
     - [Make `cargo-semver-checks` support type-checking lints](#make-cargo-semver-checks-support-type-checking-lints)
@@ -124,6 +126,46 @@ Medium.
 
 **Zulip streams**
 - [Infra team](https://rust-lang.zulipchat.com/#narrow/channel/242791-t-infra)
+
+## rust-analyzer
+
+### Support virtual macro files
+
+**Description**
+
+rust-analyzer can expand macros and analyze their expansion. It can also show the expansion to the user ("Expand macro recursively"). However macros are not as integrated
+in normal IDE as real code. It would be very nice if you could navigate to the expansion of a macro and all IDE functionalities will "just work" there.
+
+This project will involve:
+
+ - Designing the feature. While the general design is known there are unknown details, for example: how to have a stable identifier for macro files, how to show them formatted (macros do not emit whitespaces) but also keep ability to map back to the original expansion so that IDE features can work, and what is the best way to organize the code to require minimal changes to existing features.
+ - Implementing the feature. This can go hand-in-hand with designing, to some extent. It will be a good idea to only support few IDE features for the beginning as a way to validate the design.
+
+**Expected result**
+
+There is some way to go from a macro call to its virtual expansion file, and all IDE features (that do not change code - for example, it does not make sense to support autocompletion) work there, or at least some do and there is a clear way to support the others.
+
+**Desirable skills**
+
+Knowledge of Rust. Knowledge of the rust-analyzer codebase is an advantage but should not be required.
+
+**Project size**
+
+Medium.
+
+**Difficulty**
+
+Medium.
+
+**Mentors**
+
+ - Chayim Refael Friedman ([GitHub](https://github.com/ChayimFriedman2/), [Zulip](https://rust-lang.zulipchat.com/#narrow/dm/340138-Chayim-Refael-Friedman))
+ - Lukas Wirth ([GitHub](https://github.com/Veykril), [Zulip](https://rust-lang.zulipchat.com/#narrow/dm/300586-Lukas-Wirth))
+
+**Related Links**
+
+ - [A PR by Lukas Wirth implementing a sketch of the idea](https://github.com/rust-lang/rust-analyzer/pull/19130)
+ - [A branch by Chayim Refael Friedman building on top of (some version of) Lukas' PR and adding formatting](https://github.com/ChayimFriedman2/rust-analyzer/tree/rustfmt-macro)
 
 ## Crate ecosystem
 
