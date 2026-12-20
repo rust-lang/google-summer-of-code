@@ -132,9 +132,9 @@ Medium.
 
 **Description**
 
-The Rust Project has a bot called [triagebot] that handles a vast amount niceties for the Rust project, going from automatically assigning a reviewer on PRs to creating a GitHub release each time a new Rust version is published, to having our own GitHub actions logs viewer.
+The Rust Project has a bot called [triagebot] that handles many useful features for the Rust project, from automatically assigning a reviewer on PRs to creating a GitHub release each time a new Rust version is published, to having our own GitHub actions logs viewer.
 
-Over time triagebot has received many new functionality but maintenance and testing has been lagging behind, the goal of this project is to modernize and improve triagebot internals by:
+Over time triagebot has received many new functionality but maintenance and testing has been lagging behind. The goal of this project is to modernize and improve triagebot internals by:
  - Converting triagebot manual rendering to Askama (gh-comments, gh-range-diff, gha-logs, ...)
     - We currently use manual `writeln!` with manual escaping, and while this was okay for small cases, this has become too difficult to maintain properly. A better and safer solution is needed. 
  - Switch to using the newer `X-GitHub-Version` (version 2026, instead of 2022): https://rust-lang.zulipchat.com/#narrow/channel/224082-triagebot/topic/New.20GitHub.20API.20version/with/579352486
