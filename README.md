@@ -27,6 +27,7 @@ We use the GSoC project size parameters for estimating the expected time complex
     - [Improve Rust User Experience on Windows](#improve-rust-user-experience-on-windows)
 - **Infrastructure**
     - [Port rfcbot functionality to triagebot](#port-rfcbot-functionality-to-triagebot)
+    - [Modernize and improve triagebot internals](#modernize-and-improve-triagebot-internals)
 - **rust-analyzer**
     - [Support virtual macro files](#support-virtual-macro-files)
 - **Crate ecosystem**
@@ -126,6 +127,49 @@ Medium.
 
 **Zulip streams**
 - [Infra team](https://rust-lang.zulipchat.com/#narrow/channel/242791-t-infra)
+
+### Modernize and improve triagebot internals
+
+**Description**
+
+The Rust Project has a bot called [triagebot] that handles a vast amount niceties for the Rust project, going from automatically assigning a reviewer on PRs to creating a GitHub release each time a new Rust version is published, to having our own GitHub actions logs viewer.
+
+Over time triagebot has received many new functionality but maintenance and testing has been lagging behind, the goal of this project is to modernize and improve triagebot internals by:
+ - Converting triagebot manual rendering to Askama (gh-comments, gh-range-diff, gha-logs, ...)
+    - We currently use manual `writeln!` with manual escaping, and while this was okay for small cases, this has become too difficult to maintain properly. A better and safer solution is needed. 
+ - Switch to using the newer `X-GitHub-Version` (version 2026, instead of 2022): https://rust-lang.zulipchat.com/#narrow/channel/224082-triagebot/topic/New.20GitHub.20API.20version/with/579352486
+    - This will require investigations to list the impact on triagebot and adapt where needed.
+ - Add "end-to-end" tests to triagebot
+    - [bors] (another bot of ours) has some pretty great end-to-end tests with [wiremock] for mocking GitHub API calls.
+    - The goal would be to steal as much as possible from this existing infrastructure to triagebot and add such tests for our main functionalities.
+
+A side quest would be to get rid of the `octocrab` dependency, it's only used sporadically but has a significant dependency footprint.
+
+**Expected result**
+
+Fully implement the main improvements.
+
+**Desirable skills**
+
+Intermediate knowledge of Rust.
+
+**Project size**
+
+Medium.
+
+**Difficulty**
+
+Medium.
+
+**Mentors**
+- Urgau ([GitHub](https://github.com/Urgau), [Zulip](https://rust-lang.zulipchat.com/#narrow/dm/327095-Urgau))
+- Jakub Beránek ([GitHub](https://github.com/Kobzol), [Zulip](https://rust-lang.zulipchat.com/#user/266526))
+
+**Zulip streams**
+- [Triagebot team](https://rust-lang.zulipchat.com/#narrow/channel/224082-triagebot)
+
+[bors]: https://github.com/rust-lang/bors
+[wiremock]: https://crates.io/crates/wiremock
 
 ## rust-analyzer
 
