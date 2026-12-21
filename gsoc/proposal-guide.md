@@ -3,7 +3,7 @@
 This document contains a short guide on how to structure your Rust Google Summer of Code (GSoC) project proposal and how to increase the chance of your project proposal being accepted.
 
 ## Usage of AI for writing proposals
-Please examine our AI policy in the [README](README.md#ai-policy).
+Please examine our AI policy in the [README](README.md#ai-policy). In short, do not use AI to write the text of your proposal. You also do not have to use it for spellchecking or language correction. We do not rank proposals based on the number of typos, or based on the beauty of its typography.
 
 ## Choosing a project
 
@@ -77,6 +77,10 @@ You can also tell us more about your motivation in your proposal. Why did you ch
 You will need to submit your project proposal through the [Google Summer of Code](https://summerofcode.withgoogle.com/) website. Please keep the **deadline** (**31st March 2026**) in mind, as there will be no extensions!
 
 Good luck! :)
+
+## Interviews
+
+We might ask the applicant for a 1:1 assessment interview in case we have questions about the design of their proposal.
 
 ## How to decrease your chance of being accepted?
 
